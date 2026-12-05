@@ -9,6 +9,8 @@ import { connectDB } from "@/lib/mongodb";
    /api/blogs?page=2&limit=10
 ========================================================= */
 
+export const dynamic = "force-dynamic";
+
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);

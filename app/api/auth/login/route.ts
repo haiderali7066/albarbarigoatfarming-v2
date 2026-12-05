@@ -13,12 +13,22 @@ export async function POST(
       password,
     } = await req.json();
 
-    if (
-      email !==
-        process.env.ADMIN_EMAIL ||
-      password !==
-        process.env.ADMIN_PASSWORD
-    ) {
+    const adminEmail = process.env.ADMIN_EMAIL;
+    const adminPassword = process.env.ADMIN_PASSWORD;
+
+    if (!adminEmail || !adminPassword) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Admin login is not configured on the server",
+        },
+        {
+          status: 503,
+        }
+      );
+    }
+
+    if (email !== adminEmail || password !== adminPassword) {
       return NextResponse.json(
         {
           success: false,

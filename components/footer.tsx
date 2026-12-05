@@ -200,10 +200,29 @@ export default function Footer() {
 
             {/* Social */}
             <div className="flex gap-3">
-              {[FaFacebookF, FaInstagram, FaLinkedinIn].map((Icon, i) => (
+              {[
+                {
+                  Icon: FaFacebookF,
+                  label: "Facebook",
+                  href: "https://www.facebook.com/people/ALBarbari-Goat-Farming-Pakistan/61551449519975/",
+                },
+                {
+                  Icon: FaInstagram,
+                  label: "Instagram",
+                  href: "https://www.instagram.com/albarbarigoat_lahore",
+                },
+                {
+                  Icon: FaLinkedinIn,
+                  label: "LinkedIn",
+                  href: "https://www.linkedin.com/in/al-barbari-goat-farming-pakistan-536686157",
+                },
+              ].map(({ Icon, label, href }) => (
                 <a
-                  key={i}
-                  href="#"
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
                   className="w-11 h-11 rounded-full border border-white/20 bg-white/10 flex items-center justify-center hover:bg-[#ffc222] hover:border-[#ffc222] hover:text-[#022417] transition-all duration-300 shadow-sm"
                 >
                   <Icon />

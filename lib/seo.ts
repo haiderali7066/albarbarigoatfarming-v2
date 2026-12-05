@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
 
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  process.env.APP_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "https://albarbarigoatfarming.com");
+
 export const SITE_URL = (
-  process.env.APP_URL || "https://albarbarigoatfarming.com"
+  /^https?:\/\//.test(rawSiteUrl) ? rawSiteUrl : `https://${rawSiteUrl}`
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "AL Barbari Goat Farming";

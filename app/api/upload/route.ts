@@ -3,6 +3,20 @@ import cloudinary from "@/lib/cloudinary";
 
 export async function POST(req: NextRequest) {
   try {
+    if (
+      !process.env.CLOUDINARY_CLOUD_NAME ||
+      !process.env.CLOUDINARY_API_KEY ||
+      !process.env.CLOUDINARY_API_SECRET
+    ) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Image upload service is not configured",
+        },
+        { status: 503 }
+      );
+    }
+
     const data = await req.formData();
 
     const file =

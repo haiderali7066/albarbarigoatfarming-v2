@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "standalone",
   experimental: {
     optimizePackageImports: ["react-icons", "lucide-react", "framer-motion"],
   },

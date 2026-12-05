@@ -22,6 +22,8 @@ interface IBlog {
   createdAt: Date;
 }
 
+export const dynamic = "force-dynamic";
+
 async function getStats() {
   try {
     const connected = await connectDB();

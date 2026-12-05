@@ -4,7 +4,6 @@ import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import {
-  Upload,
   Tag,
   FolderOpen,
   Eye,
@@ -470,7 +469,7 @@ export default function CreateBlogPage() {
                 <div className="bg-slate-50 rounded-xl overflow-hidden border border-slate-200">
                   {form.image && (
                     <div className="w-full h-28 relative">
-                      <Image src={form.image} alt="Preview" fill className="object-cover" />
+                      <Image src={form.image} alt="Preview" fill sizes="360px" className="object-cover" />
                     </div>
                   )}
                   <div className="p-3.5">
