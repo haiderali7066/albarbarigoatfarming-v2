@@ -1,10 +1,16 @@
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Aqeeqah in Lahore – Shariah-Compliant Goat Booking",
+  title: "Aqeeqah in Lahore – Shariah Goat Booking",
   description:
     "Book healthy, organically raised goats for Aqeeqah in Lahore with transparent slaughtering, custom meat cuts, and reliable doorstep delivery.",
   path: "/aqeeqah-lahore",
+  image: "/bakray/Aqeeqah.png",
+  keywords: [
+    "Aqeeqah in Lahore",
+    "Aqeeqah Goat Lahore",
+    "Online Aqeeqah Booking Lahore",
+  ],
 });
 
 export default function AqeeqahLahoreLayout({
@@ -59,11 +65,19 @@ export default function AqeeqahLahoreLayout({
     ],
   };
 
+  const structuredData = [
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Aqeeqah Lahore", path: "/aqeeqah-lahore" },
+    ]),
+    faqJsonLd,
+  ];
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       {children}
     </>

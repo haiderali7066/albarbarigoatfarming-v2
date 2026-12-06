@@ -14,7 +14,7 @@ import {
   FaTruck,
 } from "react-icons/fa";
 import { GOATS, GOAT_BY_SLUG } from "@/lib/goats";
-import { SITE_URL, SITE_NAME } from "@/lib/seo";
+import { SITE_URL, SITE_NAME, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 const WHATSAPP_NUMBER = "923280425087";
 
@@ -76,25 +76,32 @@ export default async function ProductDetailsPage({ params }: PageProps) {
   );
   const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`;
 
-  const productJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    image: `${SITE_URL}${product.image}`,
-    description: product.desc,
-    brand: {
-      "@type": "Brand",
-      name: SITE_NAME,
+  const productJsonLd = [
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Bakray", path: "/bakray" },
+      { name: product.name, path: `/bakray/${product.slug}` },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: product.name,
+      image: `${SITE_URL}${product.image}`,
+      description: product.desc,
+      brand: {
+        "@type": "Brand",
+        name: SITE_NAME,
+      },
+      category: "Livestock / Goats",
+      offers: {
+        "@type": "Offer",
+        availability: "https://schema.org/InStock",
+        priceCurrency: "PKR",
+        url: `${SITE_URL}/bakray/${product.slug}`,
+        areaServed: "Lahore, Pakistan",
+      },
     },
-    category: "Livestock / Goats",
-    offers: {
-      "@type": "Offer",
-      availability: "https://schema.org/InStock",
-      priceCurrency: "PKR",
-      url: `${SITE_URL}/bakray/${product.slug}`,
-      areaServed: "Lahore, Pakistan",
-    },
-  };
+  ];
 
   return (
     <div className="bg-[#fafafa] min-h-screen font-sans pb-24 md:pb-0">

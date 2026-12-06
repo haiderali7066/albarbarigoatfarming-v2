@@ -21,10 +21,15 @@ import BlogModel from "@/models/Blog";
 import BlogLoadMore from "./BlogLoadMore";
 
 import type { Metadata } from "next";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildPageMetadata,
+  buildBreadcrumbJsonLd,
+  SITE_URL,
+  SITE_NAME,
+} from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Goat Farming Blog – Breeds, Care & Aqeeqah Guides",
+  title: "Goat Farming Blog – Breeds & Aqeeqah Guides",
   description:
     "Explore expert goat farming guides, goat breeds, livestock care, organic nutrition, and Aqeeqah & Sadqah insights from Al-Barbari Goat Farming.",
   path: "/blog",
@@ -113,8 +118,30 @@ export default async function InsightsPage() {
       ? dynamicTopics
       : FALLBACK_TOPICS;
 
+  const blogJsonLd = [
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog" },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      name: `${SITE_NAME} Journal`,
+      url: `${SITE_URL}/blog`,
+      publisher: {
+        "@type": "Organization",
+        name: SITE_NAME,
+        url: SITE_URL,
+      },
+    },
+  ];
+
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#f8faf9] font-sans text-[#0a1a0f] selection:bg-[#12823b]/30 pt-[100px]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
+      />
 
       {/* ===================================================== */}
       {/* HERO */}

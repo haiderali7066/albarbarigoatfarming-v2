@@ -22,11 +22,20 @@ export const SITE_URL =
 
 export const SITE_NAME = "AL Barbari Goat Farming";
 
+export const SOCIAL_PROFILES = [
+  "https://www.facebook.com/people/ALBarbari-Goat-Farming-Pakistan/61551449519975/",
+  "https://www.instagram.com/albarbarigoat_lahore",
+  "https://www.youtube.com/@albarbarigoatfarimg",
+  "https://www.linkedin.com/in/al-barbari-goat-farming-pakistan-536686157",
+];
+
 interface PageMetadataInput {
   title: string;
   description: string;
   path: string;
   image?: string;
+  keywords?: string[];
+  type?: "website" | "article";
 }
 
 export function buildPageMetadata({
@@ -34,22 +43,27 @@ export function buildPageMetadata({
   description,
   path,
   image = "/logo.png",
+  keywords,
+  type = "website",
 }: PageMetadataInput): Metadata {
-  const canonicalUrl = `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+  const normalizedPath = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
+  const canonicalUrl = `${SITE_URL}${normalizedPath}`;
+  const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
 
   return {
     title,
     description,
+    ...(keywords?.length ? { keywords } : {}),
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${title} | ${SITE_NAME}`,
+      title: fullTitle,
       description,
       url: canonicalUrl,
       siteName: SITE_NAME,
       locale: "en_PK",
-      type: "website",
+      type,
       images: [
         {
           url: image,
@@ -61,13 +75,35 @@ export function buildPageMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | ${SITE_NAME}`,
+      title: fullTitle,
       description,
       images: [image],
     },
     robots: {
       index: true,
       follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-video-preview": -1,
+        "max-snippet": -1,
+      },
     },
+  };
+}
+
+export function buildBreadcrumbJsonLd(
+  items: Array<{ name: string; path: string }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: `${SITE_URL}${item.path === "/" ? "" : item.path}`,
+    })),
   };
 }

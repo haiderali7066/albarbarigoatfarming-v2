@@ -78,6 +78,8 @@ export default function Footer() {
                 ["Home", "/"],
                 ["Bakray", "/bakray"],
                 ["Aqeeqah / Sadqah", "/aqeeqah-sadqa"],
+                ["Aqeeqah Lahore", "/aqeeqah-lahore"],
+                ["About Us", "/about"],
                 ["CEO Message", "/ceo"],
                 ["Blog", "/blog"],
                 ["Contact", "/contact"],
@@ -106,17 +108,27 @@ export default function Footer() {
                 livestock tips and seasonal announcements.
               </p>
 
-              <div className="space-y-4">
+              <form
+                action="/api/subscribe"
+                method="POST"
+                className="space-y-4"
+              >
                 <input
                   type="email"
+                  name="email"
+                  required
+                  aria-label="Email address for newsletter"
                   placeholder="Enter your email"
                   className="w-full h-12 px-5 rounded-full bg-white/10 border border-white/25 outline-none focus:border-[#ffc222] text-white placeholder-white/55 transition-colors"
                 />
 
-                <button className="w-full h-12 rounded-full bg-[#ffc222] hover:bg-[#eab01b] text-black font-bold transition-all duration-300 shadow-lg hover:shadow-xl">
+                <button
+                  type="submit"
+                  className="w-full h-12 rounded-full bg-[#ffc222] hover:bg-[#eab01b] text-black font-bold transition-all duration-300 shadow-lg hover:shadow-xl cursor-pointer"
+                >
                   Subscribe Now
                 </button>
-              </div>
+              </form>
             </div>
           </div>
         </div>

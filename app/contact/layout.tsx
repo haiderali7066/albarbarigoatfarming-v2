@@ -1,7 +1,7 @@
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Contact Us – 24/7 Goat Orders & Farm Visits in Lahore",
+  title: "Contact Us – 24/7 Goat Orders in Lahore",
   description:
     "Contact Al-Barbari Goat Farming via WhatsApp or phone for goat prices, Sadqah and Aqeeqah bookings, overseas orders, and Lahore farm visits.",
   path: "/contact",
@@ -43,11 +43,19 @@ export default function ContactLayout({
     ],
   };
 
+  const structuredData = [
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Contact Us", path: "/contact" },
+    ]),
+    faqJsonLd,
+  ];
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       {children}
     </>

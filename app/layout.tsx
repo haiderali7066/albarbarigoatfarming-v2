@@ -6,7 +6,7 @@ import FloatingNavbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import FloatingGoatChatLazy from "@/components/FloatingGoatChatLazy";
-import { SITE_URL, SITE_NAME } from "@/lib/seo";
+import { SITE_URL, SITE_NAME, SOCIAL_PROFILES } from "@/lib/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -31,26 +31,28 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "AL Barbari Goat Farming | Premium Livestock & Farm Services in Lahore",
+    default: "AL Barbari Goat Farming – Premium Bakray & Aqeeqah Lahore",
     template: "%s | AL Barbari Goat Farming",
   },
 
   description:
-    "Discover top-quality healthy Barbari goats for Aqeeqah, Sadqah, Qurbani, family meals, and farm services with secure doorstep delivery across Lahore.",
+    "Discover healthy, vaccinated Barbari, Beetal, and Boer goats for Aqeeqah, Sadqah, and Qurbani with doorstep delivery across Lahore.",
 
   keywords: [
     "Al Barbari Goat Farming",
     "البربری گوٹ فارمنگ",
     "Barbari goats",
     "Goat farming Lahore",
-    "Buy goats online",
-    "Aqeeqah goats",
-    "Sadqah goats",
-    "Qurbani goats",
+    "Buy goats online Lahore",
+    "Aqeeqah goats Lahore",
+    "Sadqah goats Lahore",
+    "Qurbani goats Lahore",
     "Healthy goats Lahore",
     "Livestock farm Pakistan",
     "Goat delivery Lahore",
   ],
+
+  manifest: "/manifest.webmanifest",
 
   verification: {
     google: "5QHV2-VJ5a_i3WKRqYXH7T8FSfiABzroaQp87ewO1OA",
@@ -63,9 +65,9 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: SITE_NAME,
+    title: "AL Barbari Goat Farming – Premium Bakray & Aqeeqah Lahore",
     description:
-      "Premium Barbari goats for Aqeeqah, Sadqah, Qurbani, and family meals with trusted farm-to-home delivery in Lahore.",
+      "Healthy, vaccinated Barbari goats for Aqeeqah, Sadqah, Qurbani, and family meals with trusted farm-to-home delivery in Lahore.",
     url: SITE_URL,
     siteName: SITE_NAME,
     images: [
@@ -82,9 +84,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: SITE_NAME,
+    title: "AL Barbari Goat Farming – Premium Bakray & Aqeeqah Lahore",
     description:
-      "Premium Barbari goats for Aqeeqah, Sadqah, Qurbani & family meals.",
+      "Healthy, vaccinated Barbari goats for Aqeeqah, Sadqah, Qurbani & family meals in Lahore.",
     images: ["/logo.png"],
   },
 
@@ -116,10 +118,14 @@ export default function RootLayout({
       "@type": "LocalBusiness",
       name: SITE_NAME,
       alternateName: "البربری گوٹ فارمنگ",
+      description:
+        "Trusted goat farm in Lahore providing healthy, vaccinated goats for Aqeeqah, Sadqah, Eid Qurbani, and family meals with doorstep delivery.",
       image: `${SITE_URL}/logo.png`,
-      "@id": SITE_URL,
+      "@id": `${SITE_URL}/#localbusiness`,
       url: SITE_URL,
+      email: "infoalbarbarigoatfarming@gmail.com",
       telephone: ["+923280425087", "+923277666764"],
+      sameAs: SOCIAL_PROFILES,
       areaServed: {
         "@type": "City",
         name: "Lahore",
@@ -155,8 +161,10 @@ export default function RootLayout({
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
       name: SITE_NAME,
       url: SITE_URL,
+      inLanguage: "en-PK",
     },
   ];
 

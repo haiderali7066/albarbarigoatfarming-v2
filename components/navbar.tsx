@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import {
   FaMapMarkerAlt,
   FaPhoneAlt,
@@ -10,7 +11,8 @@ import {
   FaInstagram,
   FaWhatsapp,
   FaArrowRight,
-  FaTwitter,
+  FaYoutube,
+  FaLinkedinIn,
   FaGlobe,
   FaPlaneDeparture,
 } from 'react-icons/fa';
@@ -43,8 +45,17 @@ const MOBILE_NAV_LINKS: NavLink[] = [
 ];
 
 const Header: React.FC = () => {
+  const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
+
+  const handleHomeOrLogoClick = (e: React.MouseEvent<HTMLAnchorElement>): void => {
+    setIsMobileMenuOpen(false);
+    if (pathname === '/') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   // Detect scroll to trigger the sticky styling changes & hide marquee
   useEffect(() => {
@@ -159,7 +170,12 @@ const Header: React.FC = () => {
           >
             {/* Left Section: Logo & Name (White BG) */}
             <div className="w-[260px] xl:w-[340px] h-full flex items-center pl-4 xl:pl-8 bg-white z-10 shrink-0">
-              <Link href="/" className="flex items-center gap-2.5 xl:gap-3 group w-full">
+              <Link
+                href="/"
+                onClick={handleHomeOrLogoClick}
+                aria-label="AL Barbari Goat Farming Home"
+                className="flex items-center gap-2.5 xl:gap-3 group w-full"
+              >
                 <div className="w-[52px] h-[52px] xl:w-[60px] xl:h-[60px] rounded-full overflow-hidden border-2 border-[#ffc222] group-hover:scale-105 transition-transform bg-white shrink-0 shadow-sm">
                   <Image
                     src="/logo.png"
@@ -281,6 +297,7 @@ const Header: React.FC = () => {
                       <Link
                         key={link.name}
                         href={link.path}
+                        onClick={link.path === '/' ? handleHomeOrLogoClick : undefined}
                         className={`text-[#0a1a0f] font-bold text-[12px] xl:text-[13px] uppercase hover:text-[#12823b] transition-all tracking-wide relative after:content-[''] after:absolute after:w-0 after:h-[2px] after:bg-[#ffc222] after:left-0 after:-bottom-1.5 after:transition-all after:duration-300 hover:after:w-full whitespace-nowrap ${
                           link.urdu ? 'font-nastaliq normal-case text-[15px]' : ''
                         }`}
@@ -316,7 +333,12 @@ const Header: React.FC = () => {
               isScrolled ? 'shadow-[0_4px_20px_rgba(0,0,0,0.1)]' : 'shadow-sm'
             }`}
           >
-            <Link href="/" className="flex items-center gap-2 sm:gap-3">
+            <Link
+              href="/"
+              onClick={handleHomeOrLogoClick}
+              aria-label="AL Barbari Goat Farming Home"
+              className="flex items-center gap-2 sm:gap-3"
+            >
               <div className="w-[40px] h-[40px] sm:w-[45px] sm:h-[45px] rounded-full overflow-hidden border-2 border-[#ffc222] bg-white shrink-0">
                 <Image
                   src="/logo.png"
@@ -415,7 +437,13 @@ const Header: React.FC = () => {
                   <React.Fragment key={link.name}>
                     <Link
                       href={link.path}
-                      onClick={() => setIsMobileMenuOpen(false)}
+                      onClick={(e) => {
+                        if (link.path === '/') {
+                          handleHomeOrLogoClick(e);
+                        } else {
+                          setIsMobileMenuOpen(false);
+                        }
+                      }}
                       className={`hover:text-[#12823b] transition-colors py-2 flex items-center justify-between group ${
                         link.urdu ? 'font-nastaliq' : ''
                       }`}
@@ -476,10 +504,34 @@ const Header: React.FC = () => {
 
               {/* Mobile Socials */}
               <div className="flex items-center gap-3 mt-2 pt-4 border-t border-[#12823b]/10">
-                {[FaFacebookF, FaTwitter, FaInstagram].map((Icon, idx) => (
+                {[
+                  {
+                    Icon: FaFacebookF,
+                    label: 'Facebook',
+                    href: 'https://www.facebook.com/people/ALBarbari-Goat-Farming-Pakistan/61551449519975/',
+                  },
+                  {
+                    Icon: FaInstagram,
+                    label: 'Instagram',
+                    href: 'https://www.instagram.com/albarbarigoat_lahore',
+                  },
+                  {
+                    Icon: FaYoutube,
+                    label: 'YouTube',
+                    href: 'https://www.youtube.com/@albarbarigoatfarimg',
+                  },
+                  {
+                    Icon: FaLinkedinIn,
+                    label: 'LinkedIn',
+                    href: 'https://www.linkedin.com/in/al-barbari-goat-farming-pakistan-536686157',
+                  },
+                ].map(({ Icon, label, href }) => (
                   <a
-                    key={idx}
-                    href="#"
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
                     className="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center text-[#12823b] hover:bg-[#ffc222] hover:text-[#0a1a0f] transition-colors"
                   >
                     <Icon size={14} />

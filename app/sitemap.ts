@@ -15,12 +15,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "daily",
       priority: 1.0,
+      images: [`${SITE_URL}/logo.png`],
     },
     {
       url: `${SITE_URL}/bakray`,
       lastModified: now,
       changeFrequency: "daily",
       priority: 0.9,
+      images: [`${SITE_URL}/bakray/Barbari-Bakra.png`],
     },
     {
       url: `${SITE_URL}/aqeeqah-sadqa`,
@@ -77,6 +79,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: now,
     changeFrequency: "weekly",
     priority: 0.8,
+    images: [`${SITE_URL}${goat.image}`],
   }));
 
   let blogRoutes: MetadataRoute.Sitemap = [];
@@ -85,7 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (connected) {
       const blogs = await BlogModel.find(
         { status: "published" },
-        { slug: 1, updatedAt: 1, createdAt: 1 }
+        { slug: 1, image: 1, updatedAt: 1, createdAt: 1 }
       ).lean();
 
       blogRoutes = blogs.map((blog) => ({
@@ -93,6 +96,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: blog.updatedAt || blog.createdAt || now,
         changeFrequency: "weekly",
         priority: 0.7,
+        ...(blog.image ? { images: [blog.image] } : {}),
       }));
     }
   } catch (error) {

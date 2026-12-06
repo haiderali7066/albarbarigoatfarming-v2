@@ -9,7 +9,7 @@ import {
 } from 'react-icons/fa';
 
 import type { Metadata } from 'next';
-import { SITE_URL, SITE_NAME } from '@/lib/seo';
+import { SITE_URL, SITE_NAME, buildBreadcrumbJsonLd } from '@/lib/seo';
 // ✅ Markdown parser to convert editor output (e.g. **Pros:**) to structured HTML
 import { marked } from 'marked';
 
@@ -129,31 +129,38 @@ export default async function BlogPostPage({ params }: PageProps) {
     year: "numeric" 
   });
 
-  const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: blog.metaTitle || blog.title,
-    description: blog.metaDescription || blog.excerpt,
-    image: blog.image || `${SITE_URL}/logo.png`,
-    datePublished: blog.createdAt,
-    dateModified: blog.updatedAt || blog.createdAt,
-    author: {
-      "@type": "Organization",
-      name: SITE_NAME,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/logo.png`,
+  const articleJsonLd = [
+    buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog" },
+      { name: blog.title, path: `/blog/${blog.slug}` },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: blog.metaTitle || blog.title,
+      description: blog.metaDescription || blog.excerpt,
+      image: blog.image || `${SITE_URL}/logo.png`,
+      datePublished: blog.createdAt,
+      dateModified: blog.updatedAt || blog.createdAt,
+      author: {
+        "@type": "Organization",
+        name: SITE_NAME,
+      },
+      publisher: {
+        "@type": "Organization",
+        name: SITE_NAME,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/logo.png`,
+        },
+      },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/blog/${blog.slug}`,
       },
     },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `${SITE_URL}/blog/${blog.slug}`,
-    },
-  };
+  ];
 
   return (
     <div className="min-h-screen bg-[#f8faf9] font-sans selection:bg-[#12823b]/30 overflow-x-hidden pt-[80px] lg:pt-[100px]">
